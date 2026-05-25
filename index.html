@@ -1,20 +1,39 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="내 첫번째 아이디어 - 당신의 창의적인 생각이 피어나는 공간.">
   <title>내 첫번째 아이디어</title>
-  
-  <!-- Font Preloading and Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+
+  <!-- Font Preloading and Stylesheet (Pretendard Font for Superior Korean Readability) -->
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="header-title">
+        <svg class="header-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>나의 첫 서비스</span>
+      </h1>
+      <nav class="header-nav">
+        <a href="#intro" class="nav-item">소개</a>
+        <a href="#features" class="nav-item">기능</a>
+        <a href="#contact" class="nav-item">문의</a>
+      </nav>
+    </div>
+  </header>
 
   <!-- Background Ambience -->
   <div class="ambient-glow-1"></div>
@@ -24,40 +43,66 @@
 
   <!-- Main Layout -->
   <main class="container">
-    <div class="idea-card">
-      <div class="card-glow"></div>
-      
-      <div class="badge" id="idea-badge">My First Idea</div>
-      
-      <h1 class="idea-title" id="main-heading">오늘도 힘내세요!</h1>
-      
-      <button class="next-btn" id="next-btn" onclick="showNextSentence()">
-        다음 문장 보기
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </button>
-      
-      <p class="idea-subtitle">
-        가장 위대한 혁신과 아름다운 변화는<br>
-        언제나 아주 작고 단순한 생각에서부터 시작됩니다.
-      </p>
-      
-      <button class="cta-button" id="explore-btn" onclick="startCreativeJourney()">
-        시작하기
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-    </div>
+    <!-- Section 1: 핵심 기능 소개 -->
+    <section class="app-section" id="features">
+      <h2 class="section-title">핵심 기능 소개</h2>
+      <div class="idea-card">
+        <div class="card-glow"></div>
+
+        <div class="badge" id="idea-badge">My First Idea</div>
+
+        <h1 class="idea-title" id="main-heading">오늘도 힘내세요!</h1>
+
+        <button class="next-btn" id="next-btn" onclick="showNextSentence()">
+          다음 문장 보기
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <p class="idea-subtitle">
+          가장 위대한 혁신과 아름다운 변화는<br>
+          언제나 아주 작고 단순한 생각에서부터 시작됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: 사용자 후기 -->
+    <section class="app-section" id="reviews">
+      <h2 class="section-title">사용자 후기</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-glow"></div>
+          <p class="review-text">"매일 아침 이 서비스를 열어보며 긍정적인 문구로 하루를 시작해요. 버튼을 누를 때마다 색깔과 꽃가루가 바뀌는 연출이 정말 마음을 즐겁게 만들어줍니다!"
+          </p>
+          <div class="review-user">
+            <img src="avatar1.png" alt="김민서" class="user-avatar">
+            <div class="user-info">
+              <span class="user-name">김민서</span>
+              <span class="user-role">UI/UX 디자이너</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-glow"></div>
+          <p class="review-text">"단순하지만 마음을 울리는 한마디가 은근히 업무 집중도를 확 올려주네요. 글라스모피즘 스타일의 투명하고 깨끗한 디자인이 아주 인상적입니다."</p>
+          <div class="review-user">
+            <img src="avatar2.png" alt="박준형" class="user-avatar">
+            <div class="user-info">
+              <span class="user-name">박준형</span>
+              <span class="user-role">프론트엔드 개발자</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <svg class="footer-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="12 2 2 22 22 22"></polygon>
-    </svg>
-    <span>CREATIVE LAB &copy; 2026</span>
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <span>&copy; 2025 My Service</span>
   </footer>
 
   <!-- Confetti / Particle Effect Library (Canvas Confetti) -->
@@ -73,7 +118,7 @@
         origin: { y: 0.6 },
         colors: ['#6366f1', '#4f46e5', '#818cf8', '#a5b4fc', '#ffffff']
       });
-      
+
       // Update badge text to celebrate (Indigo theme)
       const badge = document.getElementById('idea-badge');
       badge.textContent = "Journey Started";
@@ -83,4 +128,5 @@
     }
   </script>
 </body>
+
 </html>

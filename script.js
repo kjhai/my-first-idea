@@ -2,11 +2,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = document.querySelector('.idea-card');
   
   if (card) {
-    // 1. Mouse glow & tilt tracking
+    // 1. Mouse glow & tilt tracking for main card
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left; // x position within the element
-      const y = e.clientY - rect.top;  // y position within the element
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
       
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
@@ -25,6 +25,18 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
     });
   }
+
+  // 3. Mouse glow tracking for review cards
+  const reviewCards = document.querySelectorAll('.review-card');
+  reviewCards.forEach(rc => {
+    rc.addEventListener('mousemove', (e) => {
+      const rect = rc.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      rc.style.setProperty('--mouse-x', `${x}px`);
+      rc.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
 });
 
 // Encouraging sentences database
@@ -53,27 +65,27 @@ function showNextSentence() {
     heading.textContent = sentences[currentSentenceIndex];
     
     // Reset theme classes
-    btn.classList.remove('theme-yellow', 'theme-orange', 'theme-green');
+    btn.classList.remove('theme-lime', 'theme-teal', 'theme-emerald');
     
     let confettiColors;
     
-    // Switch themes based on the current sentence index
-    // index 0: '오늘도 힘내세요!' (Default - Blue)
-    // index 1: '오늘도 해냈어요!' (Yellow)
-    // index 2: '조금씩 나아지고 있어요.' (Orange)
-    // index 3: '이대로 계속 가봅시다.' (Green)
+    // Switch themes based on the current sentence index to keep it within the green theme palette
+    // index 0: '오늘도 힘내세요!' (Default - Mint Green)
+    // index 1: '오늘도 해냈어요!' (Lime Green)
+    // index 2: '조금씩 나아지고 있어요.' (Teal Green)
+    // index 3: '이대로 계속 가봅시다.' (Emerald Green)
     if (currentSentenceIndex === 1) {
-      btn.classList.add('theme-yellow');
-      confettiColors = ['#fbbf24', '#f59e0b', '#fef08a', '#ffffff'];
+      btn.classList.add('theme-lime');
+      confettiColors = ['#a3e635', '#84cc16', '#bef264', '#ffffff'];
     } else if (currentSentenceIndex === 2) {
-      btn.classList.add('theme-orange');
-      confettiColors = ['#f97316', '#ea580c', '#ffedd5', '#ffffff'];
+      btn.classList.add('theme-teal');
+      confettiColors = ['#2dd4bf', '#0d9488', '#99f6e4', '#ffffff'];
     } else if (currentSentenceIndex === 3) {
-      btn.classList.add('theme-green');
-      confettiColors = ['#10b981', '#059669', '#d1fae5', '#ffffff'];
+      btn.classList.add('theme-emerald');
+      confettiColors = ['#10b981', '#047857', '#a7f3d0', '#ffffff'];
     } else {
-      // Default blue theme
-      confettiColors = ['#0ea5e9', '#38bdf8', '#818cf8', '#ffffff'];
+      // Default primary mint theme
+      confettiColors = ['#34d399', '#10b981', '#6ee7b7', '#ffffff'];
     }
     
     heading.style.opacity = '1';
