@@ -29,7 +29,14 @@
       
       <div class="badge" id="idea-badge">My First Idea</div>
       
-      <h1 class="idea-title" id="main-heading">내 첫번째 아이디어</h1>
+      <h1 class="idea-title" id="main-heading">오늘도 힘내세요!</h1>
+      
+      <button class="next-btn" id="next-btn" onclick="showNextSentence()">
+        다음 문장 보기
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
       
       <p class="idea-subtitle">
         가장 위대한 혁신과 아름다운 변화는<br>
@@ -59,20 +66,20 @@
   <script src="script.js"></script>
   <script>
     function startCreativeJourney() {
-      // Trigger a beautiful blue color-matched confetti celebration
+      // Trigger a beautiful indigo color-matched confetti celebration
       confetti({
         particleCount: 140,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#0ea5e9', '#2563eb', '#38bdf8', '#1d4ed8', '#ffffff']
+        colors: ['#6366f1', '#4f46e5', '#818cf8', '#a5b4fc', '#ffffff']
       });
       
-      // Update badge text to celebrate (Blue theme)
+      // Update badge text to celebrate (Indigo theme)
       const badge = document.getElementById('idea-badge');
       badge.textContent = "Journey Started";
-      badge.style.background = 'rgba(37, 99, 235, 0.15)';
-      badge.style.borderColor = 'rgba(37, 99, 235, 0.3)';
-      badge.style.color = '#60a5fa';
+      badge.style.background = 'rgba(79, 70, 229, 0.1)';
+      badge.style.borderColor = 'rgba(79, 70, 229, 0.2)';
+      badge.style.color = '#4f46e5';
     }
   </script>
 </body>
